@@ -1,0 +1,5 @@
+@moz-document domain("chatgpt.com") {
+body, div, span, p, textarea, button, {
+	font-family: "Ac437 IBM MDA" !important
+}
+}

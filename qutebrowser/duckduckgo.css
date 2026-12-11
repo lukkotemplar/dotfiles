@@ -1,0 +1,57 @@
+/*Ocultar barra busq.*/
+.search,
+.search--home,
+.search__form,
+#search_form,
+#search_form_input,
+#search_form_input_homepage {
+	display: none !important;
+}
+.header-logo {
+	display: none !important;
+}
+#header-logo-wrapper {
+	display: none !important;
+}
+#header_wrapper {
+	display: none !important;
+}
+.W4_K5H4AqLL1ngRJt_pk {
+	display: none !important;
+}
+div[data-testid="floating-feedback-prompt"] {
+	display: none !important;
+}
+* {
+	scrollbar-width: none !important;
+}
+article > div > button {
+	display: none !important;
+}
+article > div:nth-child(2) {
+	display: none !important;
+}
+article > div > h2 > a > span {
+	font-size: 30pt !important;
+}
+article > div > div > div > span > span {
+	font-size: 20pt !important;
+}
+#more-results {
+	background-color: #000 !important;
+	font-size: 30pt !important;
+	font-weight: normal !important;
+}
+.footer {
+	display: none !important;
+}
+div[aria-label^="Page"] {
+	display: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+	width: 0 !important;
+	height: 0 !important;
+	display: none !important;
+}
