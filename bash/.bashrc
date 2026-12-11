@@ -1,45 +1,36 @@
-case $- in
-    *i*) ;;
-      *) return;;
-esac
-clear
+[[ $- != *i* ]] && return
 command_not_found_handle() {
-	echo "Bad command"
+	stty -echo
+	printf "Bad command or file name\n"
+	stty echo
 }
-reboot() {
-	:;
+exit() {
+	command_not_found_handle
+}
+logout() {
+	command_not_found_handle
+}
+shutdown() {
+	command_not_found_handle
 }
 poweroff() {
-	:;
+	command_not_found_handle
 }
-print_prompt() {
-    if [[ "$PWD" == "$HOME" ]]; then
-        echo "HOME"
-    elif [[ "$PWD" == "$HOME"* ]]; then
-        echo "HOME/$(realpath --relative-to=$HOME .)"
-    elif [[ "$PWD" == "/" ]]; then
-        echo "ROOT"
-    elif [[ "$PWD" == "/"* ]]; then
-        if [[ "$PWD" == "/mnt/lukkotemplar" ]]; then
-            echo "EXT"
-        elif [[ "$PWD" == "/mnt/lukkotemplar"* ]]; then
-            echo "USB/$(realpath --relative-to=/mnt/lukkotemplar .)"
-        else
-        echo "ROOT/$(realpath --relative-to=/ .)"
-        fi
-    fi
+reboot() {
+	command_not_found_handle
 }
-HISTCONTROL=ignoreboth
-shopt -s histappend
-HISTSIZE=1000
-HISTFILESIZE=2000
-shopt -s checkwinsize
-alias ls='ls -F'
-if pgrep -x dwm >/dev/null 2>&1; then
-    PS1='\[\e[37m\]\[\e[1m\]$(print_prompt)>\[\e[0m\]\[\e[1m\]' # Prompt for dwm
-else
-    PS1='$(print_prompt)>' # Prompt for tty
-fi
-export PATH="$HOME/.local/bin:$PATH" # PATH
-export BROWSER='librewolf' # Change it to your preferred browser
-export NOTES='obsidian' # Change it to your preferred botes app
+export IGNOREEOF=1000
+stty eof ''
+alias grep='grep --color=auto'
+prompt_print() {
+	if [[ "$PWD" == / ]]; then
+		printf "A:"
+	else
+		printf "A:%s" "$PWD" | tr "[:lower:]" "[:upper:]" | sed 's/\//\\/g'
+	fi
+}
+PS1='A>'
+clear
+sleep 0.5
+export PATH="$PATH:$HOME/.local/bin:$HOME/.cargo/bin"
+export EDITOR=/usr/bin/vim
